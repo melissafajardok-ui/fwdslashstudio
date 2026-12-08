@@ -997,6 +997,11 @@ html:not(.wyready) .wws .nx-pg{position:relative}
 /* her line never touches the READ MORE ring (5 dic) */
 .motion.h2ready .h2-r .h2-hd{margin-left:10px}
 @media (max-width:400px){ .motion.h2ready .h2-hd{--bdg:64px} }
+
+/* Safari (iPhone): the faces' "hide when turned away" does not reach what sits on them, so a flipped tile showed its front label mirrored through the back. Every piece of both faces now hides itself when turned away (6 dic) */
+.nx-in{-webkit-transform-style:preserve-3d}
+.nx-f{-webkit-transform:rotateY(0deg);transform:rotateY(0deg)}
+.nx-f *,.nx-b *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 </style>
 </head>
 <body>
@@ -1069,7 +1074,7 @@ html:not(.wyready) .wws .nx-pg{position:relative}
     <div class="w2-col">
       <p class="w2-big" id="w2Big">The difference between being seen and being remembered is the story.</p>
       <div class="w2-body">
-        <p>We make brands easier to understand and harder to forget. We find what makes your business matter, shape it into compelling storytelling, build creative concepts around it, and produce visuals and video that carry it everywhere you show up.</p>
+        <p>Our studio finds the one behind your brand and tells it beautifully. We shape what makes your business matter into compelling storytelling, then bring it to life through creative concepts, visuals, and video that carry it everywhere you show up.</p>
         <p>Whether your brand is launching, shifting, or growing into a new chapter, we pair big creative thinking with a leaner way of making it; bringing premium creative storytelling within reach for brands at every stage.</p>
         <button class="w2-plus" type="button" id="w2Plus" aria-haspopup="dialog" aria-controls="w2Sheet">What your brand gets out of it<i class="w2-pm" aria-hidden="true"></i></button>
       </div>
@@ -2084,6 +2089,7 @@ html:not(.wyready) .wws .nx-pg{position:relative}
         }
         Bs+=(tg.b-Bs)*a; if(Math.abs(tg.b-Bs)<.25) Bs=tg.b; else busy=true;
         if(Bs>-innerHeight*1.5&&Bs<L.D+innerHeight) bRender(Bs);
+        else if(kl&&(kl.style.visibility!=="hidden"||kl.classList.contains("on"))){ kl.style.visibility="hidden"; kl.classList.remove("on"); lns[0].style.visibility=""; lastB=null; }   /* far from the band (a jump from the menu): its floating line never stays on screen (Fer, 6 dic) */
         if(busy) requestAnimationFrame(loop); else { loopOn=false; lastT=0; }
       }catch(err){ fail(err); }
     }
@@ -2588,7 +2594,7 @@ document.addEventListener("DOMContentLoaded",function(){
     g.P0=IN+.25; g.P1=g.P0+Math.max(.6,g.SH/H); g.O0=g.P1+HOLD; g.logo=g.Brects[g.Brects.length-1];
     var want=(matchMedia("(max-width:899px) and (orientation:portrait)").matches)?"img/how-38723-tall.webp":"img/how-38723-1728.jpg"; if(hwI.getAttribute("src")!==want) hwI.setAttribute("src",want);
     /* the last tile shows How We Work's whole photo (as it will fill the screen, just smaller); on the way out it simply grows */
-    var lt=g.Brects[14], st0=Math.max(lt.w/W,lt.h/H); g.st0=st0;
+    var lt=g.Brects[14], st0=Math.max(lt.w/W,lt.h/H)*1.02; g.st0=st0;   /* 2% bigger than the tile so no hairline of the dark back ever shows at its edges (Fer, 6 dic) */
     var hv=wall.querySelector(".nx-hwv"), hvi=hv.firstChild; if(hvi.getAttribute("src")!==want) hvi.setAttribute("src",want);
     hv.style.left=(lt.w/2-W*st0/2)+"px"; hv.style.top=(lt.h/2-H*st0/2)+"px"; hv.style.width=(W*st0)+"px"; hv.style.height=(H*st0)+"px";
     memo={};
